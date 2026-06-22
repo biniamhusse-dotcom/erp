@@ -1,0 +1,114 @@
+version: '3.8'
+
+# ============================================================
+# MISESO ERP - Docker Compose stack
+#   - db       : MySQL 8 (auto-loads schema.sql + boq_schema.sql)
+#   - seeder   : one-shot Python job to populate demo data
+#   - web      : PHP 8.2 + Apache (serves frontend + PHP API)
+#   - stats    : Python Flask microservice for analytics
+# ============================================================
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: miseso_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-secure_password}
+      MYSQL_DATABASE:      ${DB_NAME:-miseso_erp}
+      MYSQL_USER:          ${DB_USER:-miseso_app}
+      MYSQL_PASSWORD:      ${DB_PASS:-secure_password}
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${DB_HOST_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/boq_schema.sql:/docker-entrypoint-initdb.d/02_boq_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_PASS:-secure_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - miseso_net
+
+  seeder:
+    image: python:3.11-slim
+    container_name: miseso_seeder
+    profiles: ["seed"]   # run with:  docker compose --profile seed run --rm seeder
+    working_dir: /app
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-miseso_erp}
+      DB_USER: root
+      DB_PASS: ${DB_PASS:-secure_password}
+      PYTHONPATH: /app/backend/python
+    volumes:
+      - ./:/app
+    command: >
+      sh -c "pip install --no-cache-dir -r /app/backend/python/requirements.txt &&
+             python /app/database/seed.py"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - miseso_net
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: miseso_web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-miseso_erp}
+      DB_USER: ${DB_USER:-miseso_app}
+      DB_PASS: ${DB_PASS:-secure_password}
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php/apache-vhost.conf:/etc/apache2/sites-available/000-default.conf:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - miseso_net
+
+  stats:
+    image: python:3.11-slim
+    container_name: miseso_stats
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-miseso_erp}
+      DB_USER: ${DB_USER:-miseso_app}
+      DB_PASS: ${DB_PASS:-secure_password}
+    working_dir: /app
+    volumes:
+      - ./backend/python:/app
+    command: >
+      sh -c "pip install --no-cache-dir -r /app/requirements.txt &&
+             python app.py"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - miseso_net
+
+volumes:
+  db_data:
+
+networks:
+  miseso_net:
+    driver: bridge

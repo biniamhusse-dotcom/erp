@@ -1,0 +1,121 @@
+/* ============================================================
+   MISESO  —  DATEPICKER GOLD THEME OVERRIDE
+   Re-skins the teal default of et-gr-datepicker to the MISESO
+   black/gold luxury palette.  Loaded AFTER datepicker.css.
+   ============================================================ */
+
+/* Header (was #00796B) */
+.etgr-dp-header {
+    background: var(--c-black) !important;
+    color: #fff !important;
+    border-bottom: 1px solid var(--c-black-2) !important;
+    border-radius: 5px 5px 0 0 !important;
+}
+.etgr-dp-header button.etgr-dp-nav-btn { color: var(--c-gold) !important; }
+.etgr-dp-header button.etgr-dp-nav-btn:hover { background-color: rgba(200,162,83,.18) !important; }
+.etgr-dp-month-select, .etgr-dp-year-select {
+    background-color: rgba(200,162,83,.15) !important;
+    color: #fff !important;
+    border: 1px solid rgba(200,162,83,.4) !important;
+}
+.etgr-dp-month-select:focus, .etgr-dp-year-select:focus {
+    border-color: var(--c-gold) !important;
+    box-shadow: 0 0 0 2px var(--c-gold-glow) !important;
+}
+.etgr-dp-toggle-calendar {
+    border: 1px solid var(--c-gold) !important;
+    color: var(--c-gold) !important;
+}
+.etgr-dp-toggle-calendar:hover { background-color: var(--c-gold) !important; color: #000 !important; }
+
+/* Weekday header band */
+.etgr-dp-weekdays {
+    background-color: var(--c-gold-soft) !important;
+    color: var(--c-gold-3) !important;
+    border-bottom: 1px solid var(--c-gold-line) !important;
+}
+.etgr-dp-weekdays .etgr-dp-weekend-header { color: var(--c-danger) !important; }
+
+/* Day cells */
+.etgr-dp-days div.etgr-dp-day:hover:not(.etgr-dp-other-month):not(.etgr-dp-selected) {
+    background-color: var(--c-gold-soft) !important;
+    border-color: var(--c-gold-line) !important;
+}
+.etgr-dp-day.etgr-dp-selected {
+    background-color: var(--c-gold) !important;
+    color: #fff !important;
+    border-color: var(--c-gold-3) !important;
+}
+.etgr-dp-day.etgr-dp-selected:hover {
+    background-color: var(--c-gold-2) !important;
+    border-color: var(--c-gold-3) !important;
+}
+.etgr-dp-day.etgr-dp-today {
+    background-color: #FFF3D6 !important;
+    border: 1px solid var(--c-gold) !important;
+}
+.etgr-dp-day.etgr-dp-today:hover:not(.etgr-dp-selected) {
+    background-color: var(--c-gold-soft) !important;
+    border-color: var(--c-gold-2) !important;
+}
+.etgr-dp-day.etgr-dp-today.etgr-dp-selected {
+    background-color: var(--c-gold) !important;
+    color: #fff !important;
+    border-color: var(--c-gold-3) !important;
+}
+.etgr-dp-days div.etgr-dp-day:focus {
+    outline: none;
+    border-color: var(--c-gold) !important;
+    box-shadow: 0 0 0 1px var(--c-gold) inset !important;
+}
+.etgr-dp-day span.etgr-dp-main-day { color: var(--c-black); }
+.etgr-dp-day.etgr-dp-selected span.etgr-dp-main-day { color: #fff !important; }
+.etgr-dp-day.etgr-dp-today span.etgr-dp-main-day { font-weight: 700; color: var(--c-black); }
+.etgr-dp-day.etgr-dp-today.etgr-dp-selected span.etgr-dp-main-day { color: #fff !important; }
+.etgr-dp-day span.etgr-dp-parallel-date { color: var(--c-text-3); }
+.etgr-dp-day.etgr-dp-selected span.etgr-dp-parallel-date { color: rgba(255,255,255,.85) !important; }
+
+/* Footer */
+.etgr-dp-footer {
+    background-color: var(--c-surface-2) !important;
+    border-top: 1px solid var(--c-line) !important;
+}
+.etgr-dp-footer-button {
+    background-color: #fff !important;
+    border: 1px solid var(--c-line-2) !important;
+    color: var(--c-text) !important;
+}
+.etgr-dp-footer-button:hover {
+    background-color: var(--c-gold) !important;
+    color: #fff !important;
+    border-color: var(--c-gold) !important;
+}
+.etgr-dp-footer-button:focus {
+    border-color: var(--c-gold) !important;
+    box-shadow: 0 0 0 2px var(--c-gold-glow) !important;
+}
+
+/* Time */
+.etgr-dp-time-display-edit span.etgr-dp-time-text { color: var(--c-black); }
+
+/* Weekend */
+.etgr-dp-days .etgr-dp-day.etgr-dp-weekend-day:not(.etgr-dp-other-month) { background-color: #fff7e6; }
+.etgr-dp-days .etgr-dp-day.etgr-dp-weekend-day.etgr-dp-selected { color: #fff; }
+.etgr-dp-days .etgr-dp-day.etgr-dp-weekend-day.etgr-dp-today { background-color: #fff3d6 !important; }
+.etgr-dp-days .etgr-dp-day.etgr-dp-weekend-day.etgr-dp-today.etgr-dp-selected {
+    background-color: var(--c-gold) !important;
+    color: #fff !important;
+    border-color: var(--c-gold-3) !important;
+}
+.etgr-dp-days div.etgr-dp-day.etgr-dp-weekend-day:hover:not(.etgr-dp-other-month):not(.etgr-dp-selected) {
+    background-color: var(--c-gold-soft) !important;
+    border-color: var(--c-gold) !important;
+}
+
+/* Container border */
+.etgr-dp-container {
+    border: 1px solid var(--c-gold-line) !important;
+    border-radius: 8px !important;
+    font-family: var(--ff-sans) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,.18) !important;
+}

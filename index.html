@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MISESO — Sign in | Luxury Interior Design ERP</title>
+<meta name="description" content="MISESO — Web-based ERP & Operational Management Platform for luxury interior design studios." />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<link rel="stylesheet" href="assets/css/datepicker.css" />
+<link rel="stylesheet" href="assets/css/datepicker-gold.css" />
+<link rel="stylesheet" href="pages/login.css" />
+</head>
+<body class="login-body">
+
+<!-- ============================================================
+     LEFT  :  BRAND PANEL  (BLACK + GOLD)
+     ============================================================ -->
+<aside class="login-brand">
+    <div class="login-brand__top">
+        <a class="login-brand__logo" href="index.html">
+            <span class="logo-mark">M</span>
+            <span class="logo-text">
+                <span class="name">MISESO</span>
+                <span class="tag">LUXURY ERP</span>
+            </span>
+        </a>
+    </div>
+
+    <div class="login-brand__hero">
+        <div class="login-brand__eyebrow">Web-Based ERP &amp; Operational Management Platform</div>
+        <h1 class="login-brand__title">Where luxury<br/>interiors meet<br/><em>operational excellence.</em></h1>
+        <p class="login-brand__lead">
+            Centralise projects, finance, procurement, design, BOQ, tender,
+            site operations and people — in one elegant platform
+            built for interior design studios.
+        </p>
+
+        <ul class="login-brand__features">
+            <li>
+                <span class="dot"></span>
+                <div><strong>16+ role-based dashboards</strong><br/>CEO, PM, BOQ, Procurement, Site, Client &amp; more.</div>
+            </li>
+            <li>
+                <span class="dot"></span>
+                <div><strong>Real-time project tracking</strong><br/>Progress, budgets, milestones, approvals.</div>
+            </li>
+            <li>
+                <span class="dot"></span>
+                <div><strong>Luxury client portal</strong><br/>Approvals, drawings, payments, feedback.</div>
+            </li>
+            <li>
+                <span class="dot"></span>
+                <div><strong>Ethiopian &amp; Gregorian calendar</strong><br/>Native ET/GR datepicker across every module.</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="login-brand__foot">
+        <div class="login-brand__stats">
+            <div><b id="stat-projects">—</b><span>active projects</span></div>
+            <div><b id="stat-employees">—</b><span>team members</span></div>
+            <div><b id="stat-budget">—</b><span>budget (ETB)</span></div>
+        </div>
+        <div class="login-brand__copy">© 2026 MISESO. Crafted in Addis Ababa.</div>
+    </div>
+</aside>
+
+<!-- ============================================================
+     RIGHT  :  SIGN-IN PANEL
+     ============================================================ -->
+<main class="login-form-wrap">
+    <div class="login-form-inner">
+
+        <div class="login-form__head">
+            <div class="miseso-eyebrow">Welcome back</div>
+            <h2>Sign in to your workspace</h2>
+            <p>Choose your role, enter the demo password, and continue.</p>
+        </div>
+
+        <form id="login-form" class="login-form" autocomplete="off">
+            <div class="m-field">
+                <label class="m-field__label">Select your role <span class="req">*</span></label>
+                <div class="role-grid" id="role-grid">
+                    <!-- role cards injected by JS -->
+                </div>
+                <input type="hidden" name="role" id="role-input" required />
+            </div>
+
+            <div class="m-field">
+                <label class="m-field__label" for="email-input">Email <span class="req">*</span></label>
+                <div class="email-row">
+                    <input class="m-input" type="email" id="email-input" name="email"
+                           placeholder="you@miseso.et" required autocomplete="username" />
+                    <span class="m-field__icon" id="email-icon"></span>
+                </div>
+                <div class="m-field__hint">Auto-filled when you pick a role, but you can edit it.</div>
+            </div>
+
+            <div class="m-field">
+                <label class="m-field__label" for="password-input">Password <span class="req">*</span></label>
+                <div class="password-row">
+                    <input class="m-input" type="password" id="password-input" name="password" placeholder="Enter your password" required autocomplete="current-password" />
+                    <button type="button" class="m-btn m-btn--ghost m-btn--icon" id="toggle-pw" title="Show / hide password">
+                        <span class="icon" id="toggle-pw-icon"></span>
+                    </button>
+                </div>
+                <div class="m-field__hint">Demo password is <b>demo1234</b> for every role.</div>
+            </div>
+
+            <div class="login-form__row">
+                <label class="m-checkbox"><input type="checkbox" id="remember-me" checked /> Keep me signed in</label>
+                <a href="#" onclick="event.preventDefault(); M.toast('Password reset is handled by IT Admin in production.','info');">Forgot password?</a>
+            </div>
+
+            <button class="m-btn m-btn--gold m-btn--block" type="submit" id="sign-in-btn">
+                <span class="icon" id="sign-in-icon"></span>
+                <span>Sign in to MISESO</span>
+            </button>
+
+            <div class="login-form__divider"><span>or continue with</span></div>
+
+            <div class="login-form__alt">
+                <button type="button" class="m-btn m-btn--ghost" onclick="M.toast('SSO is configured per tenant.','info')">
+                    <span>Single Sign-On</span>
+                </button>
+                <button type="button" class="m-btn m-btn--ghost" onclick="M.toast('Hardware key flow not enabled in demo.','info')">
+                    <span>Security key</span>
+                </button>
+            </div>
+        </form>
+
+        <div class="login-form__foot">
+            <span>First time on MISESO?</span>
+            <a href="#" onclick="event.preventDefault(); M.toast('Onboarding is scheduled by HR.','info')">Contact your administrator</a>
+        </div>
+
+        <div class="login-form__meta">
+            <div class="login-form__date">
+                <label class="m-field__label" for="login-date-input">Today's date (ET / GR)</label>
+                <input class="m-input et-gr-datepicker" type="text" id="login-date-input" name="login_date" />
+            </div>
+            <div class="login-form__lang">
+                <button type="button" class="m-btn m-btn--ghost m-btn--sm is-active">EN</button>
+                <button type="button" class="m-btn m-btn--ghost m-btn--sm" onclick="M.toast('Amharic UI planned for v1.1.','info')">አማ</button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- ============================================================
+     LOGIN PAGE SCRIPTS
+     ============================================================ -->
+<script src="assets/js/core/storage.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/seed.js"></script>
+<script src="assets/js/core/permissions.js"></script>
+<script src="assets/js/core/auth.js"></script>
+<script src="assets/js/core/icons.js"></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/core/datastore.js"></script>
+<script src="assets/js/core/datepicker.js"></script>
+<script src="pages/login.js"></script>
+
+</body>
+</html>

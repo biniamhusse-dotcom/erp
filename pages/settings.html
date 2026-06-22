@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — MISESO</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/datepicker.css" />
+    <link rel="stylesheet" href="../assets/css/datepicker-gold.css" />
+</head>
+<body>
+    <script src="../assets/js/core/storage.js"></script>
+    <script src="../assets/js/core/utils.js"></script>
+    <script src="../assets/js/core/seed.js"></script>
+    <script src="../assets/js/core/permissions.js"></script>
+    <script src="../assets/js/core/auth.js"></script>
+    <script src="../assets/js/core/icons.js"></script>
+    <script src="../assets/js/core/api.js"></script>
+    <script src="../assets/js/core/datastore.js"></script>
+    <script src="../assets/js/core/app.js"></script>
+    <script src="../assets/js/core/datepicker.js"></script>
+    <script>
+        (function () {
+            Seed.run(); Auth.require();
+            App.buildShell({
+                title: 'Settings',
+                crumbs: '<span class="sep">›</span>System<span class="sep">›</span>Settings',
+                active: 'settings'
+            });
+            const main = Utils.$('.miseso-main');
+            const page = Utils.el('div', { class: 'miseso-page' });
+            main.appendChild(page);
+            const user = Auth.currentUser();
+
+            page.appendChild(App.pageHeader({
+                eyebrow: 'System',
+                title: 'Settings',
+                lead: 'Workspace preferences, profile, and integrations.',
+                actions: [
+                    App.btn({ label: 'Save changes', icon: 'check', kind: 'gold', onClick: () => Utils.toast('Settings saved (demo).', 'success') }),
+                ]
+            }));
+
+            const row = Utils.el('div', { class: 'miseso-grid', style: { gridTemplateColumns: '1fr 1fr', gap: '16px' } });
+            if (window.innerWidth < 960) row.style.gridTemplateColumns = '1fr';
+
+            /* ----- profile card ----- */
+            const profile = App.card({
+                title: 'Profile',
+                icon: 'user',
+                body: Utils.el('div', { class: 'm-form' },
+                    field('Display name', user ? user.name : ''),
+                    field('Email', user ? user.email : '', 'email'),
+                    field('Role', user ? user.role : '', 'text', true),
+                )
+            });
+
+            /* ----- preferences card ----- */
+            const prefs = App.card({
+                title: 'Preferences',
+                icon: 'sliders',
+                body: Utils.el('div', { class: 'm-form' },
+                    toggleRow('Enable ET / GR datepicker', true),
+                    toggleRow('Email notifications', true),
+                    toggleRow('Two-factor authentication', false),
+                    toggleRow('Compact tables', false),
+                )
+            });
+
+            /* ----- integrations card ----- */
+            const integ = App.card({
+                title: 'Integrations',
+                icon: 'link',
+                body: Utils.el('div', {},
+                    integRow('MySQL database', 'Connected', 'success'),
+                    integRow('PHP API gateway',  'Connected', 'success'),
+                    integRow('Python analytics', 'Connected', 'success'),
+                    integRow('Email SMTP',       'Not configured', 'warning'),
+                    integRow('SSO (SAML)',       'Enterprise only', 'info'),
+                )
+            });
+
+            /* ----- danger zone ----- */
+            const danger = App.card({
+                title: 'Danger zone',
+                icon: 'alert',
+                body: Utils.el('div', {},
+                    Utils.el('p', { class: 'lead' }, 'Irreversible and destructive actions.'),
+                    App.btn({ label: 'Reset local data', icon: 'trash', kind: 'ghost', onClick: () => {
+                        if (confirm('Wipe localStorage and re-seed? This cannot be undone.')) {
+                            localStorage.clear();
+                            sessionStorage.clear();
+                            location.reload();
+                        }
+                    }})
+                )
+            });
+
+            row.appendChild(profile);
+            row.appendChild(prefs);
+            page.appendChild(row);
+
+            const row2 = Utils.el('div', { class: 'miseso-grid', style: { gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '16px' } });
+            if (window.innerWidth < 960) row2.style.gridTemplateColumns = '1fr';
+            row2.appendChild(integ);
+            row2.appendChild(danger);
+            page.appendChild(row2);
+
+            function field(label, value, type = 'text', readOnly = false) {
+                return Utils.el('div', { class: 'm-field' },
+                    Utils.el('label', { class: 'm-field__label' }, label),
+                    Utils.el('input', { class: 'm-input', type, value, readOnly })
+                );
+            }
+            function toggleRow(label, on) {
+                return Utils.el('div', { class: 'm-form__row' },
+                    Utils.el('label', { class: 'm-checkbox' },
+                        Utils.el('input', { type: 'checkbox', checked: on ? '' : null, onchange: e => {
+                            Utils.toast(`${label} ${e.target.checked ? 'enabled' : 'disabled'} (demo).`, 'info');
+                        }}),
+                        ' ',
+                        label
+                    )
+                );
+            }
+            function integRow(name, status, kind) {
+                return Utils.el('div', { class: 'm-list__item' },
+                    Utils.el('div', { class: 'miseso-avatar', style: { background: 'var(--c-gold-soft)', color: 'var(--c-gold-3)', width: '34px', height: '34px', borderRadius: '50%', display: 'grid', placeItems: 'center' } }, Icons.get('link', 14)),
+                    Utils.el('div', { style: { flex: '1' } },
+                        Utils.el('div', { class: 'm-list__title' }, name),
+                        Utils.el('div', { class: 'm-list__sub' }, status)
+                    ),
+                    Utils.el('span', { class: `m-badge m-badge--${kind} m-badge--dot` }, status)
+                );
+            }
+        })();
+    </script>
+</body>
+</html>
